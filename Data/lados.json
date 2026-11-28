@@ -1,0 +1,17 @@
+{
+  "_comentario": "true = se hace un lado y luego el otro; false = ambos lados a la vez o alternando. Corrige la detección automática de Stretch.isUnilateral.",
+  "Side_Neck_Stretch": true,
+  "Shoulder_Stretch": true,
+  "Standing_Gastrocnemius_Calf_Stretch": true,
+  "Standing_Hamstring_and_Calf_Stretch": true,
+  "Standing_Soleus_And_Achilles_Stretch": true,
+  "Calf_Stretch_Elbows_Against_Wall": true,
+  "Kneeling_Hip_Flexor": true,
+  "Standing_Hip_Flexors": true,
+  "Runners_Stretch": true,
+  "One_Arm_Against_Wall": true,
+  "Triceps_Stretch": true,
+  "Tricep_Side_Stretch": true,
+  "Lying_Glute": true,
+  "Windmills": false
+}

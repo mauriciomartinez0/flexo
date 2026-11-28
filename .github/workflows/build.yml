@@ -1,0 +1,24 @@
+name: Compilar Flexo
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas de FlexoKit
+        run: swift test --package-path Packages/FlexoKit
+      - name: Generar proyecto de Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compilar la app para el simulador
+        run: |
+          xcodebuild -project Flexo.xcodeproj -scheme Flexo \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug build CODE_SIGNING_ALLOWED=NO | tail -40
+          exit ${PIPESTATUS[0]}

@@ -13,7 +13,7 @@ struct FlexoApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
-                .tint(.teal)
+                .tint(Theme.accent)
         }
     }
 }

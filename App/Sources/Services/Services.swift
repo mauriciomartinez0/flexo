@@ -33,7 +33,7 @@ struct StretchImage: View {
 
     var body: some View {
         if let image = StretchImages.image(for: stretch, index: index) {
-            Image(uiImage: image).resizable().scaledToFit()
+            Image(uiImage: image).resizable().scaledToFill()
         } else {
             Image(systemName: stretch.primaryArea?.symbol ?? "figure.flexibility")
                 .font(.largeTitle).foregroundStyle(.secondary)

@@ -10,15 +10,24 @@ struct SettingsView: View {
         @Bindable var model = model
         NavigationStack {
             Form {
-                Section("Sesión") {
-                    Stepper("Preparación: \(model.settings.session.prepareSeconds) s",
-                            value: $model.settings.session.prepareSeconds, in: 0...15)
-                    Stepper("Cambio de lado: \(model.settings.session.switchSideSeconds) s",
-                            value: $model.settings.session.switchSideSeconds, in: 0...10)
-                    VStack(alignment: .leading) {
-                        Text("Duración de cada estiramiento: \(Int(model.settings.session.holdMultiplier * 100)) %")
-                        Slider(value: $model.settings.session.holdMultiplier, in: 0.5...2, step: 0.25)
+                Section("Ritmo de la sesión") {
+                    Stepper(value: $model.settings.session.prepareSeconds, in: 0...15) {
+                        LabeledContent("Preparación", value: "\(model.settings.session.prepareSeconds) s").monospacedDigit()
                     }
+                    Stepper(value: $model.settings.session.switchSideSeconds, in: 0...10) {
+                        LabeledContent("Cambio de lado", value: "\(model.settings.session.switchSideSeconds) s").monospacedDigit()
+                    }
+                    VStack(alignment: .leading, spacing: Space.s) {
+                        LabeledContent("Duración de cada estiramiento",
+                                       value: "\(Int(model.settings.session.holdMultiplier * 100)) %")
+                            .monospacedDigit()
+                        Slider(value: $model.settings.session.holdMultiplier, in: 0.5...2, step: 0.25) {
+                            Text("Duración de cada estiramiento")
+                        }
+                    }
+                    .padding(.vertical, Space.xs)
+                }
+                Section("Guía durante la sesión") {
                     Toggle("Pitidos", isOn: $model.settings.soundsOn)
                     Toggle("Voz guía", isOn: $model.settings.voiceOn)
                     Toggle("Vibración", isOn: $model.settings.hapticsOn)
@@ -28,6 +37,8 @@ struct SettingsView: View {
                     if model.settings.reminderOn {
                         DatePicker("Hora", selection: reminderDate, displayedComponents: .hourAndMinute)
                     }
+                } header: {
+                    Text("Recordatorio")
                 } footer: {
                     if reminderDenied { Text("Activa las notificaciones de Flexo en Ajustes del iPhone.") }
                 }
@@ -44,6 +55,8 @@ struct SettingsView: View {
                                     if !ok { model.settings.healthOn = false }
                                 }
                             }
+                    } header: {
+                        Text("Apple Salud")
                     } footer: {
                         if healthDenied {
                             Text("Flexo no tiene permiso para escribir en Salud. Actívalo en Salud › Compartir › Apps › Flexo.")
@@ -63,6 +76,7 @@ struct SettingsView: View {
                     Link("github.com/yuhonas/free-exercise-db", destination: URL(string: "https://github.com/yuhonas/free-exercise-db")!)
                 }
             }
+            .floatingTabBarInset()
             .navigationTitle("Ajustes")
         }
     }

@@ -60,3 +60,17 @@ swift test --package-path Packages/FlexoKit
 Ver [DATA-LICENSE.md](DATA-LICENSE.md). Para actualizar el dataset: `python3 Scripts/fetch_dataset.py`.
 
 > Flexo no sustituye el consejo médico. Estira sin dolor.
+
+## Instalar en el iPhone desde Linux (xtool)
+
+El proyecto también es un paquete de SwiftPM (`Package.swift` + `xtool.yml`) que
+[xtool](https://github.com/xtool-org/xtool) compila e instala sin Mac:
+
+1. Conecta el iPhone por USB, desbloquéalo y acepta "Confiar en este ordenador".
+   En el iPhone activa **Ajustes → Privacidad y seguridad → Modo de desarrollador**.
+2. `xtool devices` debe mostrar el iPhone.
+3. `xtool dev` compila, firma e instala la app (`xtool dev build` solo compila).
+4. La primera vez, en el iPhone: **Ajustes → General → VPN y gestión de dispositivos**,
+   y confía en tu Apple ID.
+
+Con una cuenta gratuita de Apple la firma dura 7 días: vuelve a ejecutar `xtool dev` para renovarla.

@@ -1,6 +1,8 @@
-.DS_Store
+.bsp/
 .build/
+DerivedData/
+.DS_Store
+.swiftpm/
 *.xcodeproj/
 xcuserdata/
-DerivedData/
-.swiftpm/
+xtool/

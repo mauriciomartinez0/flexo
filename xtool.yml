@@ -1,0 +1,15 @@
+version: 1
+
+# Una cuenta gratuita solo puede registrar 10 App IDs cada 7 días: no lo cambies a la ligera.
+bundleID: com.mauromm.flexo
+
+# Se mezcla con el Info.plist que genera xtool.
+infoPath: Support/Info.plist
+entitlementsPath: Support/Flexo.entitlements
+iconPath: App/Resources/Assets.xcassets/AppIcon.appiconset/icon.png
+
+# Se copian a la raíz de la app, donde los busca Bundle.main.
+resources:
+- App/Resources/Stretches
+- App/Resources/Sounds/tick.wav
+- App/Resources/Sounds/go.wav
